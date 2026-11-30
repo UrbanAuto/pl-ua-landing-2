@@ -85,7 +85,11 @@ section.block.alt{background:rgba(255,255,255,.55);border-top:1px solid var(--li
 .note{margin:18px 0 0;color:var(--muted);font-size:15px}
 
 /* кейси (показуються тільки з CONFIG.SHOW_CASES) */
-.case{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:12px}
+.cases{display:grid;gap:12px;grid-template-columns:1fr}
+.case{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.case .photo{margin:0}
+.case h3{font-size:17px;margin:12px 0 4px}
+.case .meta{margin:0;color:var(--muted);font-size:14px}
 .case .diff{font-size:clamp(28px,6vw,40px);font-weight:800;color:var(--accent);margin:6px 0}
 
 /* FAQ */
@@ -152,6 +156,7 @@ footer p{margin:4px 0}
   .sub{font-size:19px}
   .steps{grid-template-columns:repeat(5,1fr)}
   .cards{grid-template-columns:1fr 1fr}
+  .cases{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
@@ -230,14 +235,28 @@ footer p{margin:4px 0}
 <section class="block" id="cases" hidden>
   <div class="wrap">
     <h2>Кейси</h2>
-    <div class="case">
-      <figure class="photo" style="margin:0"><img src="img/case1-before.jpg" alt="До ремонту" loading="lazy" onerror="this.remove()"><span>Фото: до</span></figure>
-      <figure class="photo" style="margin:12px 0 0"><img src="img/case1-after.jpg" alt="Після ремонту" loading="lazy" onerror="this.remove()"><span>Фото: після</span></figure>
-      <p><b><span class="todo">[модель і рік]</span></b></p>
-      <p>Ціна лота: <span class="todo">[—]</span> → повна вартість під ключ: <span class="todo">[—]</span></p>
-      <p>Ціна аналога на польському ринку: <span class="todo">[—]</span></p>
-      <div class="diff"><span class="todo">[різниця]</span></div>
-      <p>Термін від договору до видачі: <span class="todo">[—]</span></p>
+    <div class="cases">
+      <article class="case">
+        <figure class="photo"><img src="img/cases/tesla-model-3.webp" alt="Tesla Model 3, 2021" loading="lazy"></figure>
+        <h3>Tesla Model 3 · 2021</h3>
+        <p class="meta">Київ · 72 дн.</p>
+        <div class="diff">$7 400</div>
+        <p class="meta">економія</p>
+      </article>
+      <article class="case">
+        <figure class="photo"><img src="img/cases/bmw-x3.webp" alt="BMW X3, 2020" loading="lazy"></figure>
+        <h3>BMW X3 · 2020</h3>
+        <p class="meta">Львів · 78 дн.</p>
+        <div class="diff">$6 800</div>
+        <p class="meta">економія</p>
+      </article>
+      <article class="case">
+        <figure class="photo"><img src="img/cases/audi-a4.webp" alt="Audi A4, 2020" loading="lazy"></figure>
+        <h3>Audi A4 · 2020</h3>
+        <p class="meta">Київ · 74 дн.</p>
+        <div class="diff">$6 000</div>
+        <p class="meta">економія</p>
+      </article>
     </div>
   </div>
 </section>
@@ -272,7 +291,6 @@ footer p{margin:4px 0}
 <footer>
   <div class="wrap">
     <p><span class="todo" data-cfg="COMPANY_NAME">[назва компанії]</span> · © 2026</p>
-    <p><span class="todo" data-cfg="COMPANY_DATA">[дані компанії в Польщі]</span></p>
     <p>Офіс у Варшаві: MSS – MSport Serwis · <a href="https://maps.app.goo.gl/2wBKZavuyYFXLLdL6" target="_blank" rel="noopener">показати на карті</a></p>
     <p><a href="privacy.html">Політика конфіденційності</a></p>
   </div>
