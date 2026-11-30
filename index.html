@@ -384,7 +384,7 @@ footer p{margin:4px 0}
           <div class="phone-row">
             <select id="fCode" aria-label="Код країни">
               <option value="48">+48 Польща</option>
-              <option value="380">+380 Україна</option>
+              <option value="380">+38 Україна</option>
               <option value="49">+49 Німеччина</option>
               <option value="420">+420 Чехія</option>
               <option value="1">+1 США / Канада</option>
@@ -647,16 +647,19 @@ const phoneInput = $("fPhone");
 const codeSelect = $("fCode");
 phoneInput.addEventListener("input", () => {
   let d = phoneInput.value.replace(/\D/g, "");
-  if (codeSelect.value === "48" || codeSelect.value === "380"){
+  if (codeSelect.value === "48"){
     d = d.slice(0, 9);
     phoneInput.value = d.replace(/(\d{3})(?=\d)/g, "$1 ").trim();
+  } else if (codeSelect.value === "380"){
+    d = d.slice(0, 10);
+    phoneInput.value = d.replace(/^(\d{3})(\d{0,3})(\d{0,4})$/, (m, a, b, c) => [a, b, c].filter(Boolean).join(" "));
   } else {
     phoneInput.value = d.slice(0, 15);
   }
 });
 codeSelect.addEventListener("change", () => {
   phoneInput.value = phoneInput.value.replace(/\D/g, "");
-  phoneInput.placeholder = codeSelect.value === "" ? "Повний номер з кодом країни" : "512 345 678";
+  phoneInput.placeholder = codeSelect.value === "" ? "Повний номер з кодом країни" : (codeSelect.value === "380" ? "066 563 0877" : "512 345 678");
 });
 
 function isJunk(d){
@@ -671,9 +674,16 @@ function isJunk(d){
 function checkPhone(){
   const code = codeSelect.value;
   const raw = phoneInput.value.replace(/\D/g, "");
-  if (code === "48" || code === "380"){
+  if (code === "48"){
     if (raw.length !== 9 || isJunk(raw)) return null;
-    return "+" + code + raw;
+    return "+48" + raw;
+  }
+  if (code === "380"){
+    let nat = raw;
+    if (nat.length === 10 && nat[0] === "0") nat = nat.slice(1);   // 066... -> 66...
+    if (raw[0] === "0" && raw.length !== 10) return null;   // з 0 на початку має бути 10 цифр
+    if (nat.length !== 9 || isJunk(nat)) return null;
+    return "+380" + nat;
   }
   if (code === ""){
     if (raw.length < 7 || raw.length > 15 || isJunk(raw)) return null;
