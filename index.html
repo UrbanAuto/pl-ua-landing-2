@@ -411,7 +411,7 @@ footer p{margin:4px 0}
           <div class="res-phone"><span class="todo" data-cfg="PHONE_DISPLAY">[номер компанії]</span></div>
           Збережіть номер, щоб не пропустити дзвінок.</li>
         <li>Підбір першого авто під ваш бюджет і повний прорахунок під ключ - до ставки.</li>
-        <li>Договір з фіксованою ціною авто (без ремонту) - <span id="resLoc"></span>.</li>
+        <li>Договір з фіксованою ціною авто.</li>
       </ol>
     </section>
   </div>
@@ -775,7 +775,6 @@ function renderResult(code){
     : L.car_type[answers.car_type];
   $("resCode").textContent = code;
   $("resSummary").textContent = [car, L.budget[answers.budget], L.start[answers.start], L.location[answers.location]].join(" · ");
-  $("resLoc").textContent = LOC_NEXT[answers.location];
 }
 </script>
 </body>
