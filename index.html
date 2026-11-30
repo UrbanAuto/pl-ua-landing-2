@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Авто з США під ключ у Польщу</title>
+<meta name="description" content="Підбір, перевірка і доставка авто з США під ключ у Польщу. Прорахунок безкоштовно.">
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+:root{
+  --bg:#f4f3ef; --card:#ffffff; --ink:#1c1e22; --muted:#5c616a; --line:#dcd9d1;
+  --accent:#0f766e; --accent-soft:#e3f1ef; --err:#b42318; --todo:#fff1a8; --r:14px;
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.5}
+body.lock{overflow:hidden}
+.grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(28,30,34,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(28,30,34,.045) 1px,transparent 1px);
+  background-size:44px 44px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.todo{background:var(--todo);border-radius:4px;padding:0 4px;font-weight:600}
+a{color:var(--accent)}
+
+/* шапка */
+.top{padding:16px 0}
+.brand{color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:.02em}
+
+/* типографіка */
+h1{font-size:clamp(26px,5.6vw,46px);line-height:1.12;margin:10px 0 12px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(22px,3.6vw,32px);line-height:1.2;margin:0 0 16px}
+h3{margin:0}
+.sub{color:var(--muted);margin:0 0 22px;font-size:18px}
+.q{font-weight:700;margin:0 0 10px}
+
+/* секції */
+section.block{padding:52px 0}
+section.block.alt{background:rgba(255,255,255,.55);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hero{padding:6px 0 26px}
+.proof{margin:18px 0 0;color:var(--muted);font-size:14px}
+
+/* плитки типу авто */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:14px 10px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);color:var(--ink);font:inherit;font-weight:600;font-size:15px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.tile:hover{border-color:var(--accent);background:var(--accent-soft)}
+.tile:focus-visible,.opt:focus-visible,.tile-face:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ico{width:56px;height:36px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.tile-model{grid-column:1/-1;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tile-face{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;padding:14px;background:none;border:0;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.tile-face:hover{background:var(--accent-soft)}
+.tile-face .ico{width:40px;height:26px}
+.m-box{display:flex;gap:8px;padding:0 14px 14px}
+.m-box input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.m-next{font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+.m-next:disabled{opacity:.4;cursor:not-allowed}
+
+/* як це працює */
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:1fr}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;position:relative}
+.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:14px}
+.steps h3{margin:10px 0 6px;font-size:17px}
+.steps p{margin:0;color:var(--muted);font-size:15px}
+.accent-line{margin:20px 0 0;font-weight:600}
+
+/* фото */
+.photo{position:relative;margin:22px 0 0;aspect-ratio:16/9;background:#e9e7e1;border:1px dashed #b9b5ab;border-radius:var(--r);display:grid;place-items:center;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo span{color:var(--muted);font-size:14px;padding:12px;text-align:center}
+
+/* чому без ризику */
+.cards{display:grid;gap:12px;grid-template-columns:1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{margin:0;color:var(--muted)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin:24px 0 0}
+.nums b{display:block;font-size:clamp(28px,6vw,44px);color:var(--accent);line-height:1.1}
+.nums span{font-size:14px;color:var(--muted)}
+.note{margin:18px 0 0;color:var(--muted);font-size:15px}
+
+/* кейси (показуються тільки з CONFIG.SHOW_CASES) */
+.case{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:12px}
+.case .diff{font-size:clamp(28px,6vw,40px);font-weight:800;color:var(--accent);margin:6px 0}
+
+/* FAQ */
+details.faq{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+details.faq summary{cursor:pointer;padding:15px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-size:20px;line-height:1;color:var(--accent)}
+details.faq[open] summary::after{content:"–"}
+details.faq p{margin:0;padding:0 16px 15px;color:var(--muted)}
+
+/* кнопки */
+.ask{margin-top:28px}
+
+/* липка кнопка */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:14px 16px;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+
+/* футер */
+footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);font-size:14px}
+footer p{margin:4px 0}
+
+/* квіз: оверлей */
+.quiz{position:fixed;inset:0;z-index:100;background:var(--bg);overflow-y:auto}
+.quiz-card{max-width:560px;margin:0 auto;padding:12px 16px 40px;min-height:100%}
+.qtop{display:flex;align-items:center;gap:10px;min-height:44px}
+.qtop .back,.qtop .close{background:none;border:0;font:inherit;color:var(--ink);cursor:pointer;padding:8px 6px;font-weight:600}
+.qtop .close{margin-left:auto;font-size:28px;line-height:1}
+.prog{flex:1}
+.prog span{font-size:14px;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:20%;background:var(--accent);transition:width .25s}
+.qstep h2{font-size:24px;margin:18px 0 6px}
+.hint{color:var(--muted);margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{width:100%;text-align:left;font:inherit;font-size:16px;font-weight:600;padding:16px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--accent);background:var(--accent-soft)}
+.qstep .tiles{margin-top:6px}
+
+/* форма */
+.field{display:block;margin:0 0 14px}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+.field input,.field select{width:100%;font:inherit;font-size:16px;padding:14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.phone-row{display:grid;grid-template-columns:132px 1fr;gap:8px}
+.err{color:var(--err);font-size:14px;margin:6px 0 0}
+.submit{width:100%;font:inherit;font-weight:700;font-size:17px;padding:16px;border:0;border-radius:12px;background:var(--accent);color:#fff;cursor:pointer;margin-top:6px}
+.small{font-size:14px;color:var(--muted);margin:12px 0 0}
+
+/* екран результату */
+.result .code{font-size:32px;font-weight:800;letter-spacing:.06em;color:var(--accent);margin:6px 0 4px}
+.result .summary{color:var(--muted);margin:0 0 18px}
+.res-phone{font-size:clamp(28px,7vw,40px);font-weight:800;margin:8px 0 12px}
+.res-list{padding-left:22px;margin:0}
+.res-list li{margin:10px 0}
+
+/* згода на cookies */
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;z-index:200;max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.12);font-size:14px}
+.cookie p{margin:0}
+.cookie .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cookie button{font:inherit;font-weight:600;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.cookie button.yes{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* широкі екрани */
+@media (min-width:720px){
+  .tiles{grid-template-columns:repeat(4,1fr)}
+  .sub{font-size:19px}
+  .steps{grid-template-columns:repeat(5,1fr)}
+  .cards{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="todo" data-cfg="COMPANY_NAME">[назва компанії / логотип]</span></a>
+  </div>
+</header>
+
+<!-- ЕКРАН 1: оффер + старт квіза -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Приженемо і оформимо вам авто з США під ключ, прямо у Польщу, з економією до $5000.</h1>
+    <p class="sub">Ціну (без ремонту) фіксуємо прямо в договорі.</p>
+    <p class="q">Яке авто шукаєте?</p>
+    <div class="tiles" id="heroTiles" data-tiles></div>
+    <p class="proof">8+ років · 1000+ авто · 95% за рекомендацією · Офіс у Варшаві</p>
+  </div>
+</section>
+
+<!-- ЕКРАН 2: як це працює -->
+<section class="block" id="how">
+  <div class="wrap">
+    <h2>Як це працює</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><h3>Підбір</h3><p>ТЗ під бюджет, клас, комплектацію</p></li>
+      <li><span class="n">2</span><h3>Перевірка і торги</h3><p>VIN, історія, фото, безпечна ставка</p></li>
+      <li><span class="n">3</span><h3>Доставка</h3><p>Контейнер, трекінг, фото кожного етапу</p></li>
+      <li><span class="n">4</span><h3>Ремонт</h3><p>Власна команда: кузов, ходова, детейлінг</p></li>
+      <li><span class="n">5</span><h3>Видача</h3><p>Ключі, документи, реєстрація</p></li>
+    </ol>
+    <figure class="photo" style="margin-top:22px"><img src="img/process.jpg" alt="Процес ремонту" loading="lazy" onerror="this.remove()"><span>Фото: процес ремонту (файл img/process.jpg ще не додано)</span></figure>
+    <p class="accent-line">Термін - 1-3 місяці залежно від аукціону, порту, сезону і маршруту. Кожен етап - з фото, відео і документами.</p>
+  </div>
+</section>
+
+<!-- ЕКРАН 3: чому без ризику -->
+<section class="block alt" id="risk">
+  <div class="wrap">
+    <h2>Чому без ризику</h2>
+    <div class="cards">
+      <div class="card"><h3>А якщо авто приїде побитим або гіршим, ніж на фото?</h3><p>Перевірка лота до ставки: VIN, історія торгів, фото, прогноз ремонту. Фото і відео кожного етапу.</p></div>
+      <div class="card"><h3>Чи потрібно віддавати всі гроші наперед незнайомій компанії?</h3><p>Ні. Оплата 50/50: друга половина - коли авто вже перед вами. Договір - в офісі у Варшаві або дистанційно.</p></div>
+      <div class="card"><h3>Чи не вийдемо за бюджет?</h3><p>Ціна авто (без ремонту) фіксується в договорі. Повний прорахунок - до ставки. Витрати на ремонт погоджуємо до початку робіт. Звіт по роботах.</p></div>
+      <div class="card"><h3>Хто відповідає за ремонт?</h3><p>Власна команда, не сторонні СТО: від геометрії кузова до детейлінгу перед видачею.</p></div>
+    </div>
+    <div class="nums">
+      <div><b>8+</b><span>років</span></div>
+      <div><b>1000+</b><span>авто</span></div>
+      <div><b>95%</b><span>клієнтів за рекомендацією</span></div>
+    </div>
+    <p class="note" id="manheim" hidden>Доступ до Manheim - дилерського аукціону США, закритого для приватних осіб. Там переважають авто з trade-in, завершеного лізингу і корпоративних парків, тобто з чистішою історією, ніж на страхових аукціонах.</p>
+    <figure class="photo" style="margin-top:22px"><img src="img/team.jpg" alt="Офіс у Варшаві і команда" loading="lazy" onerror="this.remove()"><span>Фото: офіс у Варшаві / команда (файл img/team.jpg ще не додано)</span></figure>
+  </div>
+</section>
+
+<!-- ЕКРАН 4: кейси (прихований, доки немає реальних кейсів) -->
+<section class="block" id="cases" hidden>
+  <div class="wrap">
+    <h2>Кейси</h2>
+    <div class="case">
+      <figure class="photo" style="margin:0"><img src="img/case1-before.jpg" alt="До ремонту" loading="lazy" onerror="this.remove()"><span>Фото: до</span></figure>
+      <figure class="photo" style="margin:12px 0 0"><img src="img/case1-after.jpg" alt="Після ремонту" loading="lazy" onerror="this.remove()"><span>Фото: після</span></figure>
+      <p><b><span class="todo">[модель і рік]</span></b></p>
+      <p>Ціна лота: <span class="todo">[—]</span> → повна вартість під ключ: <span class="todo">[—]</span></p>
+      <p>Ціна аналога на польському ринку: <span class="todo">[—]</span></p>
+      <div class="diff"><span class="todo">[різниця]</span></div>
+      <p>Термін від договору до видачі: <span class="todo">[—]</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ЕКРАН 5: питання + фінальний CTA -->
+<section class="block alt" id="faq">
+  <div class="wrap">
+    <h2>Питання і відповіді</h2>
+
+    <details class="faq"><summary>Скільки триває пригін?</summary>
+      <p>1-3 місяці - залежно від аукціону, порту, сезону і маршруту доставки. Статус і терміни ви бачите на кожному етапі: фото, відео і документи.</p></details>
+    <details class="faq"><summary>Чи не буде доплат понад бюджет?</summary>
+      <p>Ціна авто (без ремонту) фіксується в договорі. Повний прорахунок робимо до ставки, а витрати на ремонт погоджуємо з вами до початку робіт. Після ремонту - звіт по виконаних роботах.</p></details>
+    <details class="faq"><summary>Чи потрібно платити всю суму наперед?</summary>
+      <p>Ні. Можна 50/50: перша половина - при підписанні договору, друга - коли авто вже перед вами. Або поетапно, під кожен етап. Оплата банківським переказом за договором або криптовалютою.</p></details>
+    <details class="faq"><summary>Як ви перевіряєте авто перед покупкою?</summary>
+      <p>VIN-звіти, аналіз фото, історія торгів, пробіг, пошкодження і продажна статистика. На основі цього прогнозуємо бюджет ремонту і визначаємо безпечну ставку - ще до торгів.</p></details>
+    <details class="faq"><summary>Як підписати договір, якщо я не у Варшаві?</summary>
+      <p>Особисто в нашому офісі у Варшаві або дистанційно - у будь-якому місті Польщі.</p></details>
+    <details class="faq"><summary>Хто ремонтує авто?</summary>
+      <p>Власна команда, без сторонніх СТО: кузов і геометрія, фарбування, ходова, електрика, детейлінг. Ви отримуєте авто після фінального контролю разом зі звітом по роботах.</p></details>
+    <details class="faq"><summary>Чи допомагаєте з реєстрацією в Польщі?</summary>
+      <p>Так, супроводжуємо до отримання номерів і повного пакету документів.</p></details>
+
+    <div style="margin-top:36px">
+      <h2>Яке авто шукаєте?</h2>
+      <div class="tiles" data-tiles></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><span class="todo" data-cfg="COMPANY_NAME">[назва компанії]</span> · © 2026</p>
+    <p><span class="todo" data-cfg="COMPANY_DATA">[дані компанії в Польщі]</span></p>
+    <p><a href="privacy.html">Політика конфіденційності</a></p>
+  </div>
+</footer>
+
+<!-- Липка кнопка: з'являється після прокрутки за межі першого екрана -->
+<button class="sticky" id="sticky" type="button" hidden>Отримати прорахунок</button>
+
+<!-- КВІЗ (оверлей): кроки 1-5 і екран результату -->
+<div class="quiz" id="quiz" role="dialog" aria-modal="true" aria-label="Квіз" hidden>
+  <div class="quiz-card">
+    <div class="qtop">
+      <button class="back" id="qBack" type="button" hidden>← Назад</button>
+      <div class="prog" id="qProg">
+        <span id="qProgText">Крок 1 з 5</span>
+        <div class="bar"><i id="qBar"></i></div>
+      </div>
+      <button class="close" id="qClose" type="button" aria-label="Закрити">×</button>
+    </div>
+
+    <!-- Крок 1 -->
+    <section class="qstep" data-step="1">
+      <h2>Яке авто шукаєте?</h2>
+      <div class="tiles" data-tiles></div>
+    </section>
+
+    <!-- Крок 2 -->
+    <section class="qstep" data-step="2" hidden>
+      <h2>Який бюджет під ключ?</h2>
+      <p class="hint">З доставкою, розмитненням і ремонтом</p>
+      <div class="opts">
+        <button class="opt" type="button" data-field="budget" data-value="lt_10k">До $10 000</button>
+        <button class="opt" type="button" data-field="budget" data-value="10_15k">$10 000-15 000</button>
+        <button class="opt" type="button" data-field="budget" data-value="15_20k">$15 000-20 000</button>
+        <button class="opt" type="button" data-field="budget" data-value="20_30k">$20 000-30 000</button>
+        <button class="opt" type="button" data-field="budget" data-value="gt_30k">Від $30 000</button>
+      </div>
+    </section>
+
+    <!-- Крок 3 -->
+    <section class="qstep" data-step="3" hidden>
+      <h2>Коли готові почати?</h2>
+      <p class="hint">Підписати договір і запустити підбір</p>
+      <div class="opts">
+        <button class="opt" type="button" data-field="start" data-value="lt_1m">Протягом місяця</button>
+        <button class="opt" type="button" data-field="start" data-value="1_3m">За 1-3 місяці</button>
+        <button class="opt" type="button" data-field="start" data-value="3_6m">За 3-6 місяців</button>
+        <button class="opt" type="button" data-field="start" data-value="research">Поки порівнюю варіанти</button>
+      </div>
+    </section>
+
+    <!-- Крок 4 -->
+    <section class="qstep" data-step="4" hidden>
+      <h2>Де ви зараз живете?</h2>
+      <div class="opts">
+        <button class="opt" type="button" data-field="location" data-value="waw">Варшава та область</button>
+        <button class="opt" type="button" data-field="location" data-value="pl">Інше місто Польщі</button>
+        <button class="opt" type="button" data-field="location" data-value="ua">Україна</button>
+        <button class="opt" type="button" data-field="location" data-value="other">Інша країна</button>
+      </div>
+    </section>
+
+    <!-- Крок 5 -->
+    <section class="qstep" data-step="5" hidden>
+      <h2>Куди зателефонувати з прорахунком?</h2>
+      <p class="hint">Менеджер підбере перше авто під ваш бюджет і зробить повний прорахунок під ключ. Безкоштовно.</p>
+      <form id="leadForm" novalidate>
+        <div class="field">
+          <label for="fName">Ім'я</label>
+          <input id="fName" name="name" type="text" autocomplete="given-name" maxlength="60">
+          <p class="err" id="nameErr" hidden>Вкажіть ім'я (від 2 символів)</p>
+        </div>
+        <div class="field">
+          <label for="fPhone">Телефон</label>
+          <div class="phone-row">
+            <select id="fCode" aria-label="Код країни">
+              <option value="48">+48 Польща</option>
+              <option value="380">+380 Україна</option>
+              <option value="49">+49 Німеччина</option>
+              <option value="420">+420 Чехія</option>
+              <option value="1">+1 США / Канада</option>
+              <option value="">Інша країна</option>
+            </select>
+            <input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="512 345 678" maxlength="20">
+          </div>
+          <p class="err" id="phoneErr" hidden>Перевірте номер</p>
+        </div>
+        <button class="submit" type="submit">Отримати прорахунок</button>
+        <p class="small">Зателефонуємо протягом <span class="todo" data-cfg="CALLBACK_MIN">[N]</span> хв у робочий час.</p>
+        <p class="small">Натискаючи кнопку, ви погоджуєтесь з <a href="privacy.html">Політикою конфіденційності</a>.</p>
+      </form>
+    </section>
+
+    <!-- Екран результату (без кнопок і посилань) -->
+    <section class="qstep result" data-step="6" hidden>
+      <h2>Заявку прийнято</h2>
+      <p>Номер вашої заявки:</p>
+      <div class="code" id="resCode"></div>
+      <p class="summary" id="resSummary"></p>
+      <p><b>Що далі:</b></p>
+      <ol class="res-list">
+        <li>Менеджер зателефонує протягом <span class="todo" data-cfg="CALLBACK_MIN">[N]</span> хв з номера:
+          <div class="res-phone"><span class="todo" data-cfg="PHONE_DISPLAY">[номер компанії]</span></div>
+          Збережіть номер, щоб не пропустити дзвінок.</li>
+        <li>Підбір першого авто під ваш бюджет і повний прорахунок під ключ - до ставки.</li>
+        <li>Договір з фіксованою ціною авто (без ремонту) - <span id="resLoc"></span>.</li>
+      </ol>
+    </section>
+  </div>
+</div>
+
+<!-- Згода на cookies: Pixel вантажиться тільки після згоди -->
+<div class="cookie" id="cookie" hidden role="region" aria-label="Cookies">
+  <p>Ми використовуємо cookies для вимірювання роботи реклами. Детальніше - у <a href="privacy.html">Політиці конфіденційності</a>.</p>
+  <div class="row">
+    <button class="yes" id="cookieYes" type="button">Прийняти</button>
+    <button id="cookieNo" type="button">Відхилити</button>
+  </div>
+</div>
+
+<script>
+/* ===== НАЛАШТУВАННЯ. Заповнюються перед запуском; порожні значення підсвічуються жовтим ===== */
+const CONFIG = {
+  COMPANY_NAME: "",     // назва компанії / бренд
+  COMPANY_DATA: "",     // юридичні дані компанії в Польщі (для футера)
+  PHONE_DISPLAY: "",    // номер компанії для дзвінків, напр. "+48 ..."
+  CALLBACK_MIN: "",     // час зворотного дзвінка в хвилинах, напр. "15"
+  PIXEL_ID: "",         // ID пікселя / датасету Meta (тільки цифри)
+  WEBHOOK_URL: "",      // URL Google Apps Script Web App (вебхук lead_submitted)
+  SHOW_CASES: false,    // показувати екран кейсів (тільки з реальними кейсами)
+  SHOW_MANHEIM: false   // показувати рядок про Manheim (тільки після підтвердження доступу)
+};
+
+const $ = id => document.getElementById(id);
+
+/* ===== Довідники (коди з вебхука -> текст) ===== */
+const L = {
+  car_type: {suv:"Кросовер / SUV", sedan:"Седан", wagon_van:"Універсал / Мінівен", sport:"Купе / Спорт", ev_hybrid:"Електро / Гібрид", undecided:"Ще не визначився"},
+  budget:   {lt_10k:"До $10 000", "10_15k":"$10 000-15 000", "15_20k":"$15 000-20 000", "20_30k":"$20 000-30 000", gt_30k:"Від $30 000"},
+  start:    {lt_1m:"Протягом місяця", "1_3m":"За 1-3 місяці", "3_6m":"За 3-6 місяців", research:"Поки порівнюю"},
+  location: {waw:"Варшава та область", pl:"Інше місто Польщі", ua:"Україна", other:"Інша країна"}
+};
+const LOC_NEXT = {
+  waw: "в нашому офісі у Варшаві або дистанційно",
+  pl: "дистанційно, у вашому місті",
+  ua: "дистанційно",
+  other: "дистанційно"
+};
+const NEXT_STEP = {car_type:2, budget:3, start:4, location:5};
+
+const CAR_TILES = [
+  {v:"suv", t:"Кросовер / SUV", icon:'<path d="M4 26V16c0-3 2-4 5-4l11-6h20l8 8 6 2v10z"/><circle cx="16" cy="27" r="4"/><circle cx="48" cy="27" r="4"/>'},
+  {v:"sedan", t:"Седан", icon:'<path d="M4 26V18l10-2 8-8h18l8 10 12 2v8z"/><circle cx="16" cy="27" r="4"/><circle cx="48" cy="27" r="4"/>'},
+  {v:"wagon_van", t:"Універсал / Мінівен", icon:'<path d="M4 26V12l6-4h38l12 8v10z"/><circle cx="16" cy="27" r="4"/><circle cx="48" cy="27" r="4"/>'},
+  {v:"sport", t:"Купе / Спорт", icon:'<path d="M4 24l10-6 12-4 10-6h8l10 8 10 4v6z"/><circle cx="16" cy="27" r="4"/><circle cx="48" cy="27" r="4"/>'},
+  {v:"ev_hybrid", t:"Електро / Гібрид", icon:'<path d="M36 3L20 20h10l-4 13 16-18H32z"/>'},
+  {v:"undecided", t:"Ще не визначився", icon:'<path d="M24 12a8 8 0 1 1 8 8c-2 1-3 2-3 5"/><circle cx="29" cy="30" r="1.2"/>'}
+];
+const ICON_MODEL = '<path d="M26 8a10 10 0 1 1 0 20 10 10 0 0 1 0-20z"/><path d="M34 26l10 8"/>';
+
+/* ===== Стан квіза ===== */
+const answers = {car_type:"", car_model:"", budget:"", start:"", location:""};
+let cur = 1;
+let submitted = false;
+let icFired = false;
+let pixelLoaded = false;
+
+const quiz = $("quiz");
+
+/* ===== Атрибуція (fbclid, utm_*) до кінця сесії ===== */
+function captureAttr(){
+  let a = {};
+  try { a = JSON.parse(sessionStorage.getItem("lp_attr") || "{}") || {}; } catch(e){ a = {}; }
+  const p = new URLSearchParams(location.search);
+  ["fbclid","utm_source","utm_campaign","utm_term","utm_content"].forEach(k => { if (p.get(k)) a[k] = p.get(k); });
+  if (!a.page_url) a.page_url = location.href;
+  try { sessionStorage.setItem("lp_attr", JSON.stringify(a)); } catch(e){}
+  return a;
+}
+const ATTR = captureAttr();
+
+function getCookie(name){
+  try {
+    const m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : "";
+  } catch(e){ return ""; }
+}
+
+/* ===== Pixel: вантажиться тільки після згоди ===== */
+function startPixel(){
+  if (pixelLoaded || !/^\d+$/.test(CONFIG.PIXEL_ID)) return;
+  (function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', CONFIG.PIXEL_ID);
+  fbq('track', 'PageView');
+  pixelLoaded = true;
+}
+function track(name, data, eventId, custom){
+  if (!pixelLoaded || !window.fbq) return;
+  try {
+    const opts = eventId ? {eventID: eventId} : null;
+    if (custom) fbq('trackCustom', name, data || {}, opts || {});
+    else if (opts) fbq('track', name, data || {}, opts);
+    else fbq('track', name, data || {});
+  } catch(e){}
+}
+function trackIC(){ if (icFired) return; icFired = true; track("InitiateCheckout"); }
+
+/* ===== Згода на cookies ===== */
+function readConsent(){ try { return localStorage.getItem("lp_consent"); } catch(e){ return null; } }
+function saveConsent(v){ try { localStorage.setItem("lp_consent", v); } catch(e){} }
+$("cookieYes").addEventListener("click", () => { saveConsent("yes"); $("cookie").hidden = true; startPixel(); });
+$("cookieNo").addEventListener("click", () => { saveConsent("no"); $("cookie").hidden = true; });
+if (readConsent() === null) $("cookie").hidden = false;
+else if (readConsent() === "yes") startPixel();
+
+/* ===== Конфіг у тексті ===== */
+document.querySelectorAll("[data-cfg]").forEach(el => {
+  const v = CONFIG[el.dataset.cfg];
+  if (v) { el.textContent = v; el.classList.remove("todo"); }
+});
+$("cases").hidden = !CONFIG.SHOW_CASES;
+$("manheim").hidden = !CONFIG.SHOW_MANHEIM;
+
+/* ===== Плитки типу авто (герой, фінальний блок, крок 1 квіза) ===== */
+function renderTiles(root){
+  const tiles = CAR_TILES.map(t =>
+    `<button type="button" class="tile" data-car="${t.v}"><svg class="ico" viewBox="0 0 64 36" aria-hidden="true">${t.icon}</svg><span>${t.t}</span></button>`
+  ).join("");
+  root.innerHTML = tiles +
+    `<div class="tile-model"><button type="button" class="tile-face" aria-expanded="false"><svg class="ico" viewBox="0 0 64 36" aria-hidden="true">${ICON_MODEL}</svg><span>Знаю конкретну модель</span></button>` +
+    `<div class="m-box" hidden><input type="text" maxlength="60" placeholder="Наприклад: Toyota RAV4 2021" aria-label="Модель авто" autocomplete="off"><button type="button" class="m-next" disabled>Далі</button></div></div>`;
+}
+document.querySelectorAll("[data-tiles]").forEach(renderTiles);
+
+/* ===== Навігація квізу ===== */
+function showStep(n){
+  cur = n;
+  quiz.querySelectorAll(".qstep").forEach(s => { s.hidden = Number(s.dataset.step) !== n; });
+  const isResult = n === 6;
+  $("qProg").hidden = isResult;
+  $("qBack").hidden = n <= 1 || isResult;
+  if (!isResult){
+    $("qProgText").textContent = `Крок ${n} з 5`;
+    $("qBar").style.width = (n / 5 * 100) + "%";
+  }
+  if (n === 5) trackIC();
+  quiz.scrollTo(0, 0);
+}
+function openQuiz(start){
+  quiz.hidden = false;
+  document.body.classList.add("lock");
+  showStep(start);
+}
+function closeQuiz(){
+  quiz.hidden = true;
+  document.body.classList.remove("lock");
+  if (cur === 6) resetQuiz();
+}
+function resetQuiz(){
+  Object.keys(answers).forEach(k => answers[k] = "");
+  submitted = false;
+  $("leadForm").reset();
+  $("nameErr").hidden = true;
+  $("phoneErr").hidden = true;
+  quiz.querySelectorAll(".m-box").forEach(b => { b.hidden = true; b.querySelector("input").value = ""; b.querySelector(".m-next").disabled = true; });
+  quiz.querySelectorAll(".tile-face").forEach(b => b.setAttribute("aria-expanded", "false"));
+  showStep(1);
+}
+function choose(field, value){
+  answers[field] = value;
+  if (field === "car_type") track("ViewContent", {content_name: value});
+}
+function advance(to){
+  if (quiz.hidden) openQuiz(to);
+  else showStep(to);
+}
+
+/* ===== Клiки ===== */
+document.addEventListener("click", e => {
+  const t = e.target;
+
+  const car = t.closest("[data-car]");
+  if (car){ choose("car_type", car.dataset.car); advance(2); return; }
+
+  const face = t.closest(".tile-face");
+  if (face){
+    const box = face.closest(".tile-model").querySelector(".m-box");
+    box.hidden = false;
+    face.setAttribute("aria-expanded", "true");
+    box.querySelector("input").focus();
+    return;
+  }
+
+  if (t.closest(".m-next")){
+    const box = t.closest(".m-box");
+    const v = box.querySelector("input").value.trim();
+    if (v.length < 2) return;
+    answers.car_type = "model";
+    answers.car_model = v;
+    track("ViewContent", {content_name: "model"});
+    advance(2);
+    return;
+  }
+
+  const opt = t.closest(".opt");
+  if (opt){
+    choose(opt.dataset.field, opt.dataset.value);
+    advance(NEXT_STEP[opt.dataset.field]);
+    return;
+  }
+
+  if (t.closest("#qBack")){ showStep(cur - 1); return; }
+  if (t.closest("#qClose")){ closeQuiz(); return; }
+});
+
+document.addEventListener("input", e => {
+  if (e.target.matches(".m-box input")){
+    e.target.closest(".m-box").querySelector(".m-next").disabled = e.target.value.trim().length < 2;
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !quiz.hidden) closeQuiz();
+  if (e.key === "Enter" && e.target.matches(".m-box input")){
+    e.preventDefault();
+    const btn = e.target.closest(".m-box").querySelector(".m-next");
+    if (!btn.disabled) btn.click();
+  }
+});
+
+/* липка кнопка */
+const sticky = $("sticky");
+sticky.addEventListener("click", () => openQuiz(1));
+new IntersectionObserver(([entry]) => { sticky.hidden = entry.isIntersecting; }, {threshold: 0})
+  .observe($("heroTiles"));
+
+/* ===== Телефон ===== */
+const phoneInput = $("fPhone");
+const codeSelect = $("fCode");
+phoneInput.addEventListener("input", () => {
+  let d = phoneInput.value.replace(/\D/g, "");
+  if (codeSelect.value === "48" || codeSelect.value === "380"){
+    d = d.slice(0, 9);
+    phoneInput.value = d.replace(/(\d{3})(?=\d)/g, "$1 ").trim();
+  } else {
+    phoneInput.value = d.slice(0, 15);
+  }
+});
+codeSelect.addEventListener("change", () => {
+  phoneInput.value = phoneInput.value.replace(/\D/g, "");
+  phoneInput.placeholder = codeSelect.value === "" ? "Повний номер з кодом країни" : "512 345 678";
+});
+
+function isJunk(d){
+  if (/^(\d)\1+$/.test(d)) return true;
+  if (d.length >= 6){
+    const up = [...d].every((c, i) => i === 0 || +c === +d[i - 1] + 1);
+    const down = [...d].every((c, i) => i === 0 || +c === +d[i - 1] - 1);
+    if (up || down) return true;
+  }
+  return false;
+}
+function checkPhone(){
+  const code = codeSelect.value;
+  const raw = phoneInput.value.replace(/\D/g, "");
+  if (code === "48" || code === "380"){
+    if (raw.length !== 9 || isJunk(raw)) return null;
+    return "+" + code + raw;
+  }
+  if (code === ""){
+    if (raw.length < 7 || raw.length > 15 || isJunk(raw)) return null;
+    return "+" + raw;
+  }
+  const total = code.length + raw.length;
+  if (raw.length === 0 || total < 7 || total > 15 || isJunk(raw)) return null;
+  return "+" + code + raw;
+}
+
+/* ===== Пріоритет ліда ===== */
+function tierOf(a){
+  const money = a.budget !== "lt_10k";
+  const loc = a.location === "waw" || a.location === "pl";
+  if (money && loc && a.start === "lt_1m") return "A";
+  if (money && loc && a.start === "1_3m") return "B";
+  return "C";
+}
+
+/* ===== Код заявки: UA- + 4 символи без 0, 1, I, L, O ===== */
+const CODE_ALPH = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+function makeCode(){
+  const b = new Uint32Array(4);
+  crypto.getRandomValues(b);
+  return "UA-" + [...b].map(x => CODE_ALPH[x % CODE_ALPH.length]).join("");
+}
+
+/* ===== Вебхук: POST text/plain, відповідь не читаємо, один повтор при мережевій помилці ===== */
+function sendWebhook(payload){
+  if (!CONFIG.WEBHOOK_URL){ console.warn("WEBHOOK_URL не задано: заявка не відправлена на сервер"); return; }
+  const send = () => fetch(CONFIG.WEBHOOK_URL, {
+    method: "POST",
+    mode: "no-cors",
+    keepalive: true,
+    headers: {"Content-Type": "text/plain"},
+    body: JSON.stringify(payload)
+  });
+  send().catch(() => setTimeout(() => send().catch(() => {}), 2500));
+}
+
+/* ===== Відправка форми ===== */
+$("leadForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (submitted) return;
+  const name = $("fName").value.trim();
+  const nameOk = name.length >= 2;
+  const phone = checkPhone();
+  $("nameErr").hidden = nameOk;
+  $("phoneErr").hidden = !!phone;
+  if (!nameOk || !phone){
+    (!nameOk ? $("fName") : phoneInput).focus();
+    return;
+  }
+  submitted = true;
+  finish(name, phone);
+});
+
+function finish(name, phone){
+  const tier = tierOf(answers);
+  const code = makeCode();
+  const cd = {
+    lead_tier: tier,
+    car_type: answers.car_type,
+    budget: answers.budget,
+    start: answers.start,
+    location: answers.location
+  };
+  if (tier === "C") track("LeadCold", cd, code, true);
+  else track("Lead", cd, code, false);
+
+  sendWebhook({
+    event: "lead_submitted",
+    code: code,
+    tier: tier,
+    car_type: answers.car_type,
+    car_model: answers.car_model,
+    budget: answers.budget,
+    start: answers.start,
+    location: answers.location,
+    name: name,
+    phone: phone,
+    fbclid: ATTR.fbclid || "",
+    fbp: getCookie("_fbp"),
+    fbc: getCookie("_fbc"),
+    ua: navigator.userAgent,
+    page_url: ATTR.page_url || location.href,
+    utm_source: ATTR.utm_source || "",
+    utm_campaign: ATTR.utm_campaign || "",
+    utm_term: ATTR.utm_term || "",
+    utm_content: ATTR.utm_content || ""
+  });
+
+  renderResult(code);
+  showStep(6);
+}
+
+function renderResult(code){
+  const car = answers.car_type === "model"
+    ? "Модель: " + answers.car_model
+    : L.car_type[answers.car_type];
+  $("resCode").textContent = code;
+  $("resSummary").textContent = [car, L.budget[answers.budget], L.start[answers.start], L.location[answers.location]].join(" · ");
+  $("resLoc").textContent = LOC_NEXT[answers.location];
+}
+</script>
+</body>
+</html>
