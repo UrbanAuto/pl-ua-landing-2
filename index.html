@@ -68,6 +68,10 @@ section.block.alt{background:rgba(255,255,255,.55);border-top:1px solid var(--li
 .steps h3{margin:10px 0 6px;font-size:17px}
 .steps p{margin:0;color:var(--muted);font-size:15px}
 .accent-line{margin:20px 0 0;font-weight:600}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0}
+.ba{margin:0}
+.ba img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#e9e7e1}
+.ba figcaption{font-size:13px;color:var(--muted);margin-top:4px}
 
 /* фото */
 .photo{position:relative;margin:22px 0 0;aspect-ratio:16/9;background:#e9e7e1;border:1px dashed #b9b5ab;border-radius:var(--r);display:grid;place-items:center;overflow:hidden}
@@ -191,7 +195,12 @@ footer p{margin:4px 0}
       <li><span class="n">4</span><h3>Ремонт</h3><p>Власна команда: кузов, ходова, детейлінг</p></li>
       <li><span class="n">5</span><h3>Видача</h3><p>Ключі, документи, реєстрація</p></li>
     </ol>
-    <figure class="photo" style="margin-top:22px"><img src="img/process.jpg" alt="Процес ремонту" loading="lazy" onerror="this.remove()"><span>Фото: процес ремонту (файл img/process.jpg ще не додано)</span></figure>
+    <div class="ba-grid">
+      <figure class="ba"><img src="img/repair/ba-audi-old.webp" alt="Audi A4 до ремонту" loading="lazy"><figcaption>Audi A4: до</figcaption></figure>
+      <figure class="ba"><img src="img/repair/ba-audi-new.webp" alt="Audi A4 після ремонту" loading="lazy"><figcaption>Audi A4: після</figcaption></figure>
+      <figure class="ba"><img src="img/repair/ba-jeep-old.webp" alt="Jeep Cherokee до ремонту" loading="lazy"><figcaption>Jeep Cherokee: до</figcaption></figure>
+      <figure class="ba"><img src="img/repair/ba-jeep-new.webp" alt="Jeep Cherokee після ремонту" loading="lazy"><figcaption>Jeep Cherokee: після</figcaption></figure>
+    </div>
     <p class="accent-line">Термін - 1-3 місяці залежно від аукціону, порту, сезону і маршруту. Кожен етап - з фото, відео і документами.</p>
   </div>
 </section>

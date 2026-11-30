@@ -32,7 +32,7 @@
 
 Очікуються файли:
 
-- `img/process.jpg` - процес ремонту (екран 2)
+- Екран 2: фото "до / після" з сайту, `img/repair/` (Audi A4, Jeep Cherokee)
 - `img/team.jpg` - офіс у Варшаві / команда (екран 3)
 - Кейси (екран 4) зараз беруться з сайту: `img/cases/tesla-model-3.webp`, `img/cases/bmw-x3.webp`, `img/cases/audi-a4.webp`
 
