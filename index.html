@@ -56,11 +56,11 @@ section.block.alt{background:rgba(255,255,255,.55);border-top:1px solid var(--li
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:14px 10px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);color:var(--ink);font:inherit;font-weight:600;font-size:15px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
 .tile:hover{border-color:var(--accent);background:var(--accent-soft)}
 .tile:focus-visible,.opt:focus-visible,.tile-face:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.ico{width:56px;height:36px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ico{height:44px;width:auto;max-width:100%;display:block}
 .tile-model{grid-column:1/-1;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden}
 .tile-face{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;padding:14px;background:none;border:0;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
 .tile-face:hover{background:var(--accent-soft)}
-.tile-face .ico{width:40px;height:26px}
+.tile-face .ico{height:34px}
 .m-box{display:flex;gap:8px;padding:0 14px 14px}
 .m-box input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
 .m-next{font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
@@ -458,14 +458,14 @@ const LOC_NEXT = {
 const NEXT_STEP = {car_type:2, budget:3, start:4, location:5};
 
 const CAR_TILES = [
-  {v:"suv", t:"Кросовер / SUV", icon:'<path d="M4 26V16c0-3 2-4 5-4l11-6h20l8 8 6 2v10z"/><circle cx="16" cy="27" r="4"/><circle cx="48" cy="27" r="4"/>'},
-  {v:"sedan", t:"Седан", icon:'<path d="M4 26V18l10-2 8-8h18l8 10 12 2v8z"/><circle cx="16" cy="27" r="4"/><circle cx="48" cy="27" r="4"/>'},
-  {v:"wagon_van", t:"Універсал / Мінівен", icon:'<path d="M4 26V12l6-4h38l12 8v10z"/><circle cx="16" cy="27" r="4"/><circle cx="48" cy="27" r="4"/>'},
-  {v:"sport", t:"Купе / Спорт", icon:'<path d="M4 24l10-6 12-4 10-6h8l10 8 10 4v6z"/><circle cx="16" cy="27" r="4"/><circle cx="48" cy="27" r="4"/>'},
-  {v:"ev_hybrid", t:"Електро / Гібрид", icon:'<path d="M36 3L20 20h10l-4 13 16-18H32z"/>'},
-  {v:"undecided", t:"Ще не визначився", icon:'<path d="M24 12a8 8 0 1 1 8 8c-2 1-3 2-3 5"/><circle cx="29" cy="30" r="1.2"/>'}
+  {v:"suv", t:"Кросовер / SUV", icon:'suv'},
+  {v:"sedan", t:"Седан", icon:'sedan'},
+  {v:"wagon_van", t:"Універсал / Мінівен", icon:'wagon'},
+  {v:"sport", t:"Купе / Спорт", icon:'coupe'},
+  {v:"ev_hybrid", t:"Електро / Гібрид", icon:'ev'},
+  {v:"undecided", t:"Ще не визначився", icon:'undecided'}
 ];
-const ICON_MODEL = '<path d="M26 8a10 10 0 1 1 0 20 10 10 0 0 1 0-20z"/><path d="M34 26l10 8"/>';
+const ICON_MODEL = 'model';
 
 /* ===== Стан квіза ===== */
 const answers = {car_type:"", car_model:"", budget:"", start:"", location:""};
@@ -533,10 +533,10 @@ $("manheim").hidden = !CONFIG.SHOW_MANHEIM;
 /* ===== Плитки типу авто (герой, фінальний блок, крок 1 квіза) ===== */
 function renderTiles(root){
   const tiles = CAR_TILES.map(t =>
-    `<button type="button" class="tile" data-car="${t.v}"><svg class="ico" viewBox="0 0 64 36" aria-hidden="true">${t.icon}</svg><span>${t.t}</span></button>`
+    `<button type="button" class="tile" data-car="${t.v}"><img class="ico" src="img/icons/${t.icon}.png" alt=""><span>${t.t}</span></button>`
   ).join("");
   root.innerHTML = tiles +
-    `<div class="tile-model"><button type="button" class="tile-face" aria-expanded="false"><svg class="ico" viewBox="0 0 64 36" aria-hidden="true">${ICON_MODEL}</svg><span>Знаю конкретну модель</span></button>` +
+    `<div class="tile-model"><button type="button" class="tile-face" aria-expanded="false"><img class="ico" src="img/icons/${ICON_MODEL}.png" alt=""><span>Знаю конкретну модель</span></button>` +
     `<div class="m-box" hidden><input type="text" maxlength="60" placeholder="Наприклад: Toyota RAV4 2021" aria-label="Модель авто" autocomplete="off"><button type="button" class="m-next" disabled>Далі</button></div></div>`;
 }
 document.querySelectorAll("[data-tiles]").forEach(renderTiles);
