@@ -24,7 +24,14 @@ a{color:var(--accent)}
 
 /* шапка */
 .top{padding:16px 0}
-.brand{color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:.02em}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:.02em}
+.brand .logo{width:40px;height:40px;border-radius:8px;object-fit:contain}
+
+/* відгуки */
+.rev{display:flex;flex-direction:column;gap:10px;margin:0}
+.rev .stars{color:#d99a1e;letter-spacing:2px;font-size:16px}
+.rev blockquote{margin:0;font-size:16px}
+.rev figcaption{font-size:14px;color:var(--muted);font-weight:600}
 
 /* типографіка */
 h1{font-size:clamp(26px,5.6vw,46px);line-height:1.12;margin:10px 0 12px;font-weight:800;letter-spacing:-.01em}
@@ -153,7 +160,7 @@ footer p{margin:4px 0}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="todo" data-cfg="COMPANY_NAME">[назва компанії / логотип]</span></a>
+    <a class="brand" href="#top"><span data-cfg="COMPANY_NAME">Урбан авто</span></a>
   </div>
 </header>
 
@@ -204,7 +211,22 @@ footer p{margin:4px 0}
   </div>
 </section>
 
-<!-- ЕКРАН 4: кейси (прихований, доки немає реальних кейсів) -->
+<!-- ВІДГУКИ (з urban-auto.com.ua) -->
+<section class="block" id="reviews">
+  <div class="wrap">
+    <h2>Відгуки клієнтів</h2>
+    <div class="cards">
+      <div class="card rev"><div class="stars" aria-label="5 з 5">★★★★★</div><blockquote>«Привезли Tesla без сюрпризів по ремонту. Кожен етап з фото і цифрами, все по плану.»</blockquote><figcaption>Андрій, Київ</figcaption></div>
+      <div class="card rev"><div class="stars" aria-label="5 з 5">★★★★★</div><blockquote>«Брала авто дистанційно. Пояснили кожен ризик, на виході зекономила понад $6 000.»</blockquote><figcaption>Олена, Львів</figcaption></div>
+      <div class="card rev"><div class="stars" aria-label="5 з 5">★★★★★</div><blockquote>«Ремонт зробили краще, ніж очікував. Під ключ означає реально під ключ.»</blockquote><figcaption>Максим, Одеса</figcaption></div>
+      <div class="card rev"><div class="stars" aria-label="5 з 5">★★★★★</div><blockquote>«Купував BMW X3. Прозорий договір і чесна калькуляція без прихованих доплат.»</blockquote><figcaption>Ігор, Дніпро</figcaption></div>
+      <div class="card rev"><div class="stars" aria-label="5 з 5">★★★★★</div><blockquote>«Швидко, професійно, без тиску. Отримала повну консультацію до покупки.»</blockquote><figcaption>Катерина, Київ</figcaption></div>
+      <div class="card rev"><div class="stars" aria-label="5 з 5">★★★★★</div><blockquote>«Замовляю вже другу машину через команду. Дуже сильний сервіс та відповідальність.»</blockquote><figcaption>Роман, Вінниця</figcaption></div>
+    </div>
+  </div>
+</section>
+
+<!-- ЕКРАН 4: кейси (місце під кейси; плейсхолдери до заповнення) -->
 <section class="block" id="cases" hidden>
   <div class="wrap">
     <h2>Кейси</h2>
@@ -238,7 +260,7 @@ footer p{margin:4px 0}
     <details class="faq"><summary>Хто ремонтує авто?</summary>
       <p>Власна команда, без сторонніх СТО: кузов і геометрія, фарбування, ходова, електрика, детейлінг. Ви отримуєте авто після фінального контролю разом зі звітом по роботах.</p></details>
     <details class="faq"><summary>Чи допомагаєте з реєстрацією в Польщі?</summary>
-      <p>Так, супроводжуємо до отримання номерів і повного пакету документів.</p></details>
+      <p>Так, повністю закриваємо все до видачі номерів.</p></details>
 
     <div style="margin-top:36px">
       <h2>Яке авто шукаєте?</h2>
@@ -251,6 +273,7 @@ footer p{margin:4px 0}
   <div class="wrap">
     <p><span class="todo" data-cfg="COMPANY_NAME">[назва компанії]</span> · © 2026</p>
     <p><span class="todo" data-cfg="COMPANY_DATA">[дані компанії в Польщі]</span></p>
+    <p>Офіс у Варшаві: MSS – MSport Serwis · <a href="https://maps.app.goo.gl/2wBKZavuyYFXLLdL6" target="_blank" rel="noopener">показати на карті</a></p>
     <p><a href="privacy.html">Політика конфіденційності</a></p>
   </div>
 </footer>
@@ -373,14 +396,14 @@ footer p{margin:4px 0}
 <script>
 /* ===== НАЛАШТУВАННЯ. Заповнюються перед запуском; порожні значення підсвічуються жовтим ===== */
 const CONFIG = {
-  COMPANY_NAME: "",     // назва компанії / бренд
+  COMPANY_NAME: "Урбан авто", // назва бренду: текст замість логотипу
   COMPANY_DATA: "",     // юридичні дані компанії в Польщі (для футера)
-  PHONE_DISPLAY: "",    // номер компанії для дзвінків, напр. "+48 ..."
-  CALLBACK_MIN: "",     // час зворотного дзвінка в хвилинах, напр. "15"
+  PHONE_DISPLAY: "+380 66 495 15 70", // номер для дзвінків (поки український)
+  CALLBACK_MIN: "1",    // час зворотного дзвінка в хвилинах
   PIXEL_ID: "",         // ID пікселя / датасету Meta (тільки цифри)
   WEBHOOK_URL: "",      // URL Google Apps Script Web App (вебхук lead_submitted)
-  SHOW_CASES: false,    // показувати екран кейсів (тільки з реальними кейсами)
-  SHOW_MANHEIM: false   // показувати рядок про Manheim (тільки після підтвердження доступу)
+  SHOW_CASES: true,     // екран кейсів: поки з плейсхолдерами (місце під кейси), перед запуском без кейсів поставити false
+  SHOW_MANHEIM: true    // рядок про Manheim (доступ підтверджено замовником)
 };
 
 const $ = id => document.getElementById(id);
