@@ -44,6 +44,9 @@ h3{margin:0}
 section.block{padding:52px 0}
 section.block.alt{background:rgba(255,255,255,.55);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .hero{padding:6px 0 26px}
+.hero-photo{margin:0 0 14px}
+.hero-photo img{display:block;width:100%;height:150px;object-fit:cover;border-radius:var(--r);background:#e9e7e1}
+@media (min-width:720px){.hero-photo img{height:260px}}
 .proof{margin:18px 0 0;color:var(--muted);font-size:14px}
 
 /* плитки типу авто */
@@ -169,13 +172,14 @@ footer p{margin:4px 0}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><span data-cfg="COMPANY_NAME">Урбан авто</span></a>
+    <a class="brand" href="#top"><img class="logo" src="img/logo.png" alt="" onerror="this.remove()"><span data-cfg="COMPANY_NAME">Урбан авто</span></a>
   </div>
 </header>
 
 <!-- ЕКРАН 1: оффер + старт квіза -->
 <section class="hero" id="top">
   <div class="wrap">
+    <figure class="hero-photo"><img src="img/cases/bmw-x3.webp" alt="Авто з пригону" loading="eager"></figure>
     <h1>Приженемо і оформимо вам авто з США під ключ, прямо у Польщу, з економією від $4 900.</h1>
     <p class="sub">Ціну (без ремонту) фіксуємо прямо в договорі.</p>
     <p class="q">Яке авто шукаєте?</p>
