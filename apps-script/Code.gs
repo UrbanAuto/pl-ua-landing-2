@@ -6,6 +6,7 @@
  * 2. Налаштування проєкту -> Властивості скрипту. Додати:
  *      TG_BOT_TOKEN = токен бота (з @BotFather)
  *      TG_CHAT_ID   = -5599343646  (група "Urban Auto — заявки")
+ *      CAPI_TOKEN   = токен Conversions API з Events Manager (тільки тут, не в коді)
  * 3. Вибрати функцію setup -> Виконати (дати дозволи). Створить аркуш "Заявки" з заголовками.
  * 4. Розгорнути -> Нове розгортання -> Веб-застосунок.
  *      Виконувати як: Я. Доступ: Усі. Скопіювати URL у WEBHOOK_URL (index.html).
@@ -15,6 +16,8 @@
  */
 
 const SHEET_NAME = 'Заявки';
+const PIXEL_ID = '1113302965077846';   // датасет Meta (публічний ID, той самий, що в index.html)
+const CAPI_VERSION = 'v21.0';          // CAPI_TOKEN - тільки у Властивостях скрипту, не в коді
 
 // Порядок колонок відповідає таблиці з 04-dealtracker.md (A..AB)
 const HEADERS = [
@@ -41,8 +44,13 @@ function doPost(e) {
     if (!isValidLead_(data)) return out_('invalid');
 
     const now = new Date();
-    getSheet_().appendRow(buildRow_(data, now));   // рядок пишемо першим: заявка не губиться, навіть якщо Telegram недоступний
+    const sheet = getSheet_();
+    sheet.appendRow(buildRow_(data, now));   // рядок пишемо першим: заявка не губиться, навіть якщо Telegram або Meta недоступні
     sendCard_(data, now);
+    const eventName = sendCapi_(data, now);  // 'Lead' / 'LeadCold' або '' якщо не відправлено
+    if (eventName) {
+      sheet.getRange(sheet.getLastRow(), 28).setValue(eventName + ':' + data.code + ' ' + now.toISOString()); // AB meta_events
+    }
     return out_('ok');
   } catch (err) {
     console.error(err);
@@ -150,6 +158,70 @@ function sendTelegram_(text) {
   } catch (err) {
     console.error('Telegram: ' + err);
   }
+}
+
+/**
+ * Серверна подія CAPI: Lead (A/B) або LeadCold (C).
+ * event_id = код заявки - той самий, що в Pixel у браузері, тому Meta рахує подію один раз.
+ * Повертає назву події або '' (якщо CAPI_TOKEN не задано або запит не пройшов).
+ */
+function sendCapi_(d, now) {
+  const props = PropertiesService.getScriptProperties();
+  const token = props.getProperty('CAPI_TOKEN');
+  if (!token) {
+    console.warn('CAPI_TOKEN не задано у Властивостях скрипту: CAPI не відправлено');
+    return '';
+  }
+  try {
+    const eventName = d.tier === 'C' ? 'LeadCold' : 'Lead';
+    const userData = {
+      ph: [sha256_(d.phone.replace(/\D/g, ''))],           // цифри з кодом країни
+      fn: [sha256_(d.name.trim().toLowerCase())],
+      external_id: [sha256_(d.code)],
+      client_user_agent: d.ua || ''
+    };
+    if (d.location === 'waw' || d.location === 'pl') userData.country = [sha256_('pl')];
+    if (d.fbp) userData.fbp = d.fbp;
+    const fbc = d.fbc || (d.fbclid ? 'fb.1.' + now.getTime() + '.' + d.fbclid : '');
+    if (fbc) userData.fbc = fbc;
+
+    const body = {
+      data: [{
+        event_name: eventName,
+        event_time: Math.floor(now.getTime() / 1000),
+        event_id: d.code,
+        action_source: 'website',
+        event_source_url: d.page_url || '',
+        user_data: userData,
+        custom_data: {lead_tier: d.tier, car_type: d.car_type, budget: d.budget, start: d.start, location: d.location}
+      }],
+      access_token: token
+    };
+    if (props.getProperty('TEST_EVENT_CODE')) body.test_event_code = props.getProperty('TEST_EVENT_CODE');
+
+    const res = UrlFetchApp.fetch('https://graph.facebook.com/' + CAPI_VERSION + '/' + PIXEL_ID + '/events', {
+      method: 'post',
+      contentType: 'application/json',
+      payload: JSON.stringify(body),
+      muteHttpExceptions: true
+    });
+    if (res.getResponseCode() !== 200) {
+      console.error('CAPI: ' + res.getResponseCode() + ' ' + res.getContentText());
+      return '';
+    }
+    return eventName;
+  } catch (err) {
+    console.error('CAPI: ' + err);
+    return '';
+  }
+}
+
+/** SHA-256 у hex, як вимагає CAPI (значення перед хешуванням - нижній регістр, без пробілів). */
+function sha256_(s) {
+  if (!s) return '';
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)
+    .map(b => ((b < 0 ? b + 256 : b).toString(16)).padStart(2, '0'))
+    .join('');
 }
 
 function out_(text) {
