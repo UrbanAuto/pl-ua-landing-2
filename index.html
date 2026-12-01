@@ -687,6 +687,22 @@ document.addEventListener("keydown", e => {
   }
 });
 
+/* карусель «до / після» */
+(() => {
+  const track = $("baTrack");
+  if (!track) return;
+  const slides = [...track.children];
+  const dots = [...document.querySelectorAll(".ba-nav button")];
+  track.addEventListener("scroll", () => {
+    const step = slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 1;
+    const i = Math.min(dots.length - 1, Math.round(track.scrollLeft / step));
+    dots.forEach((d, k) => d.classList.toggle("on", k === i));
+  }, {passive: true});
+  dots.forEach((d, k) => d.addEventListener("click", () => {
+    track.scrollTo({left: slides[k].offsetLeft - track.offsetLeft, behavior: "smooth"});
+  }));
+})();
+
 /* липка кнопка */
 const sticky = $("sticky");
 sticky.addEventListener("click", () => openQuiz(1));
