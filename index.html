@@ -251,12 +251,28 @@ footer p{margin:4px 0}
             <figure class="ba"><img src="img/repair/tesla-after.jpg" alt="Tesla Model 3 після ремонту" loading="lazy"><figcaption>Після</figcaption></figure>
           </div>
         </article>
+        <article class="ba-slide">
+          <h3>Nissan Qashqai</h3>
+          <div class="ba-pair">
+            <figure class="ba"><img src="img/repair/nissan-before.jpg" alt="Nissan Qashqai до ремонту" loading="lazy"><figcaption>До</figcaption></figure>
+            <figure class="ba"><img src="img/repair/nissan-after.jpg" alt="Nissan Qashqai після ремонту" loading="lazy"><figcaption>Після</figcaption></figure>
+          </div>
+        </article>
+        <article class="ba-slide">
+          <h3>Chevrolet Camaro</h3>
+          <div class="ba-pair">
+            <figure class="ba"><img src="img/repair/camaro-before.jpg" alt="Chevrolet Camaro до ремонту" loading="lazy"><figcaption>До</figcaption></figure>
+            <figure class="ba"><img src="img/repair/camaro-after.jpg" alt="Chevrolet Camaro після ремонту" loading="lazy"><figcaption>Після</figcaption></figure>
+          </div>
+        </article>
       </div>
       <div class="ba-nav" aria-label="Слайди">
         <button type="button" class="on" aria-label="Слайд 1"></button>
         <button type="button" aria-label="Слайд 2"></button>
         <button type="button" aria-label="Слайд 3"></button>
         <button type="button" aria-label="Слайд 4"></button>
+        <button type="button" aria-label="Слайд 5"></button>
+        <button type="button" aria-label="Слайд 6"></button>
       </div>
     </div>
     <p class="accent-line">Термін - 1-3 місяці залежно від аукціону, порту, сезону і маршруту. Кожен етап - з фото, відео і документами.</p>
@@ -687,20 +703,27 @@ document.addEventListener("keydown", e => {
   }
 });
 
-/* карусель «до / після» */
+/* карусель «до / після»: точки відповідають позиції прокрутки */
 (() => {
   const track = $("baTrack");
   if (!track) return;
   const slides = [...track.children];
   const dots = [...document.querySelectorAll(".ba-nav button")];
-  track.addEventListener("scroll", () => {
-    const step = slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 1;
-    const i = Math.min(dots.length - 1, Math.round(track.scrollLeft / step));
-    dots.forEach((d, k) => d.classList.toggle("on", k === i));
-  }, {passive: true});
+  const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
+  const targetOf = (k) => Math.min(slides[k].offsetLeft - track.offsetLeft, maxScroll());
+  const update = () => {
+    let best = 0, dist = Infinity;
+    slides.forEach((_, k) => {
+      const d = Math.abs(track.scrollLeft - targetOf(k));
+      if (d <= dist) { dist = d; best = k; }
+    });
+    dots.forEach((d, k) => d.classList.toggle("on", k === best));
+  };
+  track.addEventListener("scroll", update, {passive: true});
   dots.forEach((d, k) => d.addEventListener("click", () => {
-    track.scrollTo({left: slides[k].offsetLeft - track.offsetLeft, behavior: "smooth"});
+    track.scrollTo({left: targetOf(k), behavior: "smooth"});
   }));
+  update();
 })();
 
 /* липка кнопка */
