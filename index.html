@@ -49,7 +49,11 @@ section.block.alt{background:rgba(255,255,255,.55);border-top:1px solid var(--li
 .hero-photo{margin:0 0 14px}
 .hero-photo img{display:block;width:100%;height:150px;object-fit:cover;border-radius:var(--r);background:#e9e7e1}
 @media (min-width:720px){.hero-photo img{height:260px}}
-.proof{margin:18px 0 0;color:var(--muted);font-size:14px}
+.proof{margin:18px 0 0;color:var(--muted);font-size:12px;white-space:nowrap}
+.hl{color:var(--accent)}
+.sub b{font-weight:700;color:var(--ink)}
+.sub .hl{color:var(--accent)}
+@media (min-width:720px){.proof{font-size:15px}}
 
 /* плитки типу авто */
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -60,7 +64,12 @@ section.block.alt{background:rgba(255,255,255,.55);border-top:1px solid var(--li
 .tile-model{grid-column:1/-1;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden}
 .tile-face{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;padding:14px;background:none;border:0;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
 .tile-face:hover{background:var(--accent-soft)}
-.tile-face .ico{height:34px}
+.tile-face .ico{height:34px;filter:invert(1)}
+.tile-model{background:var(--accent);border-color:var(--accent)}
+.tile-face{color:#fff}
+.tile-face:hover{background:var(--accent-d)}
+.tile-model .m-box input{border-color:transparent}
+.tile-model .m-next{background:#fff;color:var(--accent)}
 .m-box{display:flex;gap:8px;padding:0 14px 14px}
 .m-box input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
 .m-next{font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
@@ -183,11 +192,11 @@ footer p{margin:4px 0}
 <section class="hero" id="top">
   <div class="wrap">
     <figure class="hero-photo"><img src="img/cases/bmw-x3.webp" alt="Авто з пригону" loading="eager"></figure>
-    <h1>Приженемо і оформимо вам авто з США під ключ, прямо у Польщу, з економією від $4 900.</h1>
-    <p class="sub">Ціну (без ремонту) фіксуємо прямо в договорі.</p>
+    <h1>Приженемо і оформимо вам авто з США <span class="hl">під ключ</span>, прямо у Польщу.</h1>
+    <p class="sub">Ви зможете зекономити від <b class="hl">$4 900</b>. Ціну (без ремонту) фіксуємо прямо у <b>договорі</b>.</p>
     <p class="q">Яке авто шукаєте?</p>
     <div class="tiles" id="heroTiles" data-tiles></div>
-    <p class="proof">8+ років · 1000+ авто · 95% за рекомендацією · Офіс у Варшаві</p>
+    <p class="proof">8+ років на ринку • 1000+ пригнаних авто • Офіс у Варшаві</p>
   </div>
 </section>
 
