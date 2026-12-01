@@ -123,10 +123,10 @@ details.faq p{margin:0;padding:0 16px 15px;color:var(--muted)}
 .ask{margin-top:28px}
 
 /* липка кнопка */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:14px 16px;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+.sticky{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:50;width:min(340px,calc(100% - 40px));padding:15px 20px;border:0;border-radius:14px;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.2)}
 
 /* футер */
-footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding:28px 0 110px;color:var(--muted);font-size:14px}
 footer p{margin:4px 0}
 
 /* квіз: оверлей */
@@ -648,8 +648,9 @@ document.addEventListener("keydown", e => {
 /* липка кнопка */
 const sticky = $("sticky");
 sticky.addEventListener("click", () => openQuiz(1));
-new IntersectionObserver(([entry]) => { sticky.hidden = entry.isIntersecting; }, {threshold: 0})
-  .observe($("heroTiles"));
+// показуємо після другого екрану: коли видно «Чому без ризику»
+new IntersectionObserver(([entry]) => { sticky.hidden = !entry.isIntersecting; }, {threshold: 0})
+  .observe($("risk"));
 
 /* ===== Телефон ===== */
 const phoneInput = $("fPhone");
