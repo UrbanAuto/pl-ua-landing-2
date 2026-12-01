@@ -769,9 +769,17 @@ document.addEventListener("keydown", e => {
 /* липка кнопка */
 const sticky = $("sticky");
 sticky.addEventListener("click", () => openQuiz(1));
-// показуємо, щойно починається другий екран («Як це працює»)
-new IntersectionObserver(([entry]) => { sticky.hidden = !entry.isIntersecting; }, {threshold: 0})
-  .observe($("how"));
+// показуємо з початку другого екрану («Як це працює») і майже до низу сторінки (до футера)
+const footerEl = document.querySelector("footer");
+const updateSticky = () => {
+  const vh = window.innerHeight;
+  const reachedSecond = window.scrollY + vh * 0.6 >= $("how").offsetTop;
+  const beforeFooter = window.scrollY + vh < footerEl.offsetTop;
+  sticky.hidden = !(reachedSecond && beforeFooter);
+};
+window.addEventListener("scroll", updateSticky, {passive: true});
+window.addEventListener("resize", updateSticky);
+updateSticky();
 
 /* ===== Телефон ===== */
 const phoneInput = $("fPhone");
