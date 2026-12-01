@@ -703,7 +703,7 @@ document.addEventListener("keydown", e => {
   }
 });
 
-/* карусель «до / після»: точки відповідають позиції прокрутки */
+/* карусель «до / після»: точки відповідають позиції прокрутки, без дублікатів */
 (() => {
   const track = $("baTrack");
   if (!track) return;
@@ -712,14 +712,19 @@ document.addEventListener("keydown", e => {
   const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
   const targetOf = (k) => Math.min(slides[k].offsetLeft - track.offsetLeft, maxScroll());
   const update = () => {
+    const t = slides.map((_, k) => targetOf(k));
+    // якщо два слайди показуються в одній позиції (наприклад, наприкінці на десктопі) - точку ховаємо
+    dots.forEach((d, k) => { d.hidden = k > 0 && Math.abs(t[k] - t[k - 1]) < 2; });
     let best = 0, dist = Infinity;
-    slides.forEach((_, k) => {
-      const d = Math.abs(track.scrollLeft - targetOf(k));
-      if (d <= dist) { dist = d; best = k; }
+    t.forEach((tk, k) => {
+      if (dots[k].hidden) return;
+      const d = Math.abs(track.scrollLeft - tk);
+      if (d < dist) { dist = d; best = k; }
     });
     dots.forEach((d, k) => d.classList.toggle("on", k === best));
   };
   track.addEventListener("scroll", update, {passive: true});
+  window.addEventListener("resize", update);
   dots.forEach((d, k) => d.addEventListener("click", () => {
     track.scrollTo({left: targetOf(k), behavior: "smooth"});
   }));
