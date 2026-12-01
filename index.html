@@ -83,7 +83,16 @@ section.block.alt{background:rgba(255,255,255,.55);border-top:1px solid var(--li
 .steps h3{margin:10px 0 6px;font-size:17px}
 .steps p{margin:0;color:var(--muted);font-size:15px}
 .accent-line{margin:20px 0 0;font-weight:600}
-.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0}
+.ba-carousel{margin:22px 0 0}
+.ba-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ba-track::-webkit-scrollbar{display:none}
+.ba-slide{flex:0 0 88%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.ba-slide h3{font-size:16px;margin:2px 0 10px}
+.ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ba-nav{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.ba-nav button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.ba-nav button.on{background:var(--accent)}
+@media (min-width:720px){.ba-slide{flex:0 0 calc(50% - 6px)}}
 .ba{margin:0}
 .ba img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#e9e7e1}
 .ba figcaption{font-size:13px;color:var(--muted);margin-top:4px}
@@ -212,11 +221,43 @@ footer p{margin:4px 0}
       <li><span class="n">4</span><h3>Ремонт</h3><p>Власна команда: кузов, ходова, детейлінг</p></li>
       <li><span class="n">5</span><h3>Видача</h3><p>Ключі, документи, реєстрація</p></li>
     </ol>
-    <div class="ba-grid">
-      <figure class="ba"><img src="img/repair/ba-audi-old.webp" alt="Audi A4 до ремонту" loading="lazy"><figcaption>Audi A4: до</figcaption></figure>
-      <figure class="ba"><img src="img/repair/ba-audi-new.webp" alt="Audi A4 після ремонту" loading="lazy"><figcaption>Audi A4: після</figcaption></figure>
-      <figure class="ba"><img src="img/repair/ba-jeep-old.webp" alt="Jeep Cherokee до ремонту" loading="lazy"><figcaption>Jeep Cherokee: до</figcaption></figure>
-      <figure class="ba"><img src="img/repair/ba-jeep-new.webp" alt="Jeep Cherokee після ремонту" loading="lazy"><figcaption>Jeep Cherokee: після</figcaption></figure>
+    <div class="ba-carousel">
+      <div class="ba-track" id="baTrack">
+        <article class="ba-slide">
+          <h3>Audi A4</h3>
+          <div class="ba-pair">
+            <figure class="ba"><img src="img/repair/ba-audi-old.webp" alt="Audi A4 до ремонту" loading="lazy"><figcaption>До</figcaption></figure>
+            <figure class="ba"><img src="img/repair/ba-audi-new.webp" alt="Audi A4 після ремонту" loading="lazy"><figcaption>Після</figcaption></figure>
+          </div>
+        </article>
+        <article class="ba-slide">
+          <h3>Jeep Cherokee</h3>
+          <div class="ba-pair">
+            <figure class="ba"><img src="img/repair/ba-jeep-old.webp" alt="Jeep Cherokee до ремонту" loading="lazy"><figcaption>До</figcaption></figure>
+            <figure class="ba"><img src="img/repair/ba-jeep-new.webp" alt="Jeep Cherokee після ремонту" loading="lazy"><figcaption>Після</figcaption></figure>
+          </div>
+        </article>
+        <article class="ba-slide">
+          <h3>Alfa Romeo Giulia</h3>
+          <div class="ba-pair">
+            <figure class="ba"><img src="img/repair/alfa-before.jpg" alt="Alfa Romeo Giulia до ремонту" loading="lazy"><figcaption>До</figcaption></figure>
+            <figure class="ba"><img src="img/repair/alfa-after.jpg" alt="Alfa Romeo Giulia після ремонту" loading="lazy"><figcaption>Після</figcaption></figure>
+          </div>
+        </article>
+        <article class="ba-slide">
+          <h3>Tesla Model 3</h3>
+          <div class="ba-pair">
+            <figure class="ba"><img src="img/repair/tesla-before.jpg" alt="Tesla Model 3 до ремонту" loading="lazy"><figcaption>До</figcaption></figure>
+            <figure class="ba"><img src="img/repair/tesla-after.jpg" alt="Tesla Model 3 після ремонту" loading="lazy"><figcaption>Після</figcaption></figure>
+          </div>
+        </article>
+      </div>
+      <div class="ba-nav" aria-label="Слайди">
+        <button type="button" class="on" aria-label="Слайд 1"></button>
+        <button type="button" aria-label="Слайд 2"></button>
+        <button type="button" aria-label="Слайд 3"></button>
+        <button type="button" aria-label="Слайд 4"></button>
+      </div>
     </div>
     <p class="accent-line">Термін - 1-3 місяці залежно від аукціону, порту, сезону і маршруту. Кожен етап - з фото, відео і документами.</p>
   </div>
@@ -649,9 +690,9 @@ document.addEventListener("keydown", e => {
 /* липка кнопка */
 const sticky = $("sticky");
 sticky.addEventListener("click", () => openQuiz(1));
-// показуємо після другого екрану: коли видно «Чому без ризику»
+// показуємо, щойно починається другий екран («Як це працює»)
 new IntersectionObserver(([entry]) => { sticky.hidden = !entry.isIntersecting; }, {threshold: 0})
-  .observe($("risk"));
+  .observe($("how"));
 
 /* ===== Телефон ===== */
 const phoneInput = $("fPhone");
