@@ -522,7 +522,7 @@ footer p{margin:4px 0}
 
 <!-- Згода на cookies: Pixel вантажиться тільки після згоди -->
 <div class="cookie" id="cookie" hidden role="region" aria-label="Cookies">
-  <p>Ми використовуємо cookies для вимірювання роботи реклами. Детальніше - у <a href="privacy.html">Політиці конфіденційності</a>.</p>
+  <p>Ми використовуємо cookies для вимірювання роботи реклами та аналітики сайту. Детальніше - у <a href="privacy.html">Політиці конфіденційності</a>.</p>
   <div class="row">
     <button class="yes" id="cookieYes" type="button">Прийняти</button>
     <button id="cookieNo" type="button">Відхилити</button>
@@ -537,6 +537,7 @@ const CONFIG = {
   PHONE_DISPLAY: "+380 66 495 15 70", // номер для дзвінків (поки український)
   CALLBACK_MIN: "1",    // час зворотного дзвінка в хвилинах
   PIXEL_ID: "1113302965077846", // ID пікселя / датасету Meta (публічний ID)
+  CLARITY_ID: "zoczxmu1yd",     // ID проєкту Microsoft Clarity (публічний ID, вантажиться після згоди)
   WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbz2c95xOJq3qrNRFszJycBmSImuDr8x97lReWdRzb-9_BKLJlBKq3gWvZ4kovxx-RT2/exec", // Google Apps Script Web App (вебхук lead_submitted)
   SHOW_CASES: true,     // екран кейсів: поки з плейсхолдерами (місце під кейси), перед запуском без кейсів поставити false
   SHOW_MANHEIM: true    // рядок про Manheim (доступ підтверджено замовником)
@@ -605,6 +606,13 @@ function startPixel(){
   fbq('track', 'PageView');
   pixelLoaded = true;
 }
+/* ===== Microsoft Clarity: теж тільки після згоди ===== */
+let clarityLoaded = false;
+function startClarity(){
+  if (clarityLoaded || !/^[a-z0-9]+$/i.test(CONFIG.CLARITY_ID)) return;
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", CONFIG.CLARITY_ID);
+  clarityLoaded = true;
+}
 function track(name, data, eventId, custom){
   if (!pixelLoaded || !window.fbq) return;
   try {
@@ -619,10 +627,10 @@ function trackIC(){ if (icFired) return; icFired = true; track("InitiateCheckout
 /* ===== Згода на cookies ===== */
 function readConsent(){ try { return localStorage.getItem("lp_consent"); } catch(e){ return null; } }
 function saveConsent(v){ try { localStorage.setItem("lp_consent", v); } catch(e){} }
-$("cookieYes").addEventListener("click", () => { saveConsent("yes"); $("cookie").hidden = true; startPixel(); });
+$("cookieYes").addEventListener("click", () => { saveConsent("yes"); $("cookie").hidden = true; startPixel(); startClarity(); });
 $("cookieNo").addEventListener("click", () => { saveConsent("no"); $("cookie").hidden = true; });
 if (readConsent() === null) $("cookie").hidden = false;
-else if (readConsent() === "yes") startPixel();
+else if (readConsent() === "yes") { startPixel(); startClarity(); }
 
 /* ===== Конфіг у тексті ===== */
 document.querySelectorAll("[data-cfg]").forEach(el => {
